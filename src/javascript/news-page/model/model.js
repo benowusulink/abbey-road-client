@@ -61,6 +61,53 @@ export class NewsModel {
       news_categories_loading: true
     })
 
+    if (process.env.NODE_ENV === "production") {
+    return fetch("https://abbey-road-api.onrender.com/api/news_page/fetch_news")
+    .then((res)=>{
+      return res.json()
+    })
+    .then((res)=>{
+
+      if(res.success && res.data.length > 0){
+
+        this.setState({
+          news : res.data,
+          news_loading: false,
+        })
+
+        return this.fetch_news_categories()
+        .then((res)=>{
+          if(res.success){
+            return Promise.resolve(res)
+          }
+          else{
+           return Promise.reject(false)
+          }
+        })
+        .catch((err)=>{
+          console.log(err);
+          return Promise.reject(false)
+        })
+      }
+      else{
+         this.setState({
+          news : [],
+          news_loading: false,
+        })
+         return Promise.resolve({
+            success: true
+         })
+      }
+    })
+    .catch((err)=>{
+      this.setState({
+        news: [],
+        news_loading: false
+      })
+      return Promise.resolve(false)
+    })
+    }
+    else{
     return fetch("http://localhost:3001/api/news_page/fetch_news")
     .then((res)=>{
       return res.json()
@@ -105,6 +152,8 @@ export class NewsModel {
       })
       return Promise.resolve(false)
     })
+    }
+
   }
 
   fetch_news_categories = () => {

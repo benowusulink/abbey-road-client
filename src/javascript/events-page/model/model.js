@@ -49,6 +49,52 @@ export class EventsModel {
       event_categories_loading: true
     })
 
+    if (process.env.NODE_ENV === "production") {
+    return fetch("https://abbey-road-api.onrender.com/api/event_page/fetch_events")
+    .then((res)=>{
+      return res.json()
+    })
+    .then((res)=>{
+      if(res.success && res.data.length > 0){
+
+        this.setState({
+          events : res.data,
+          events_loading: false,
+        })
+
+        return this.fetch_event_categories()
+        .then((res)=>{
+          if(res.success){
+            return Promise.resolve(res)
+          }
+          else{
+           return Promise.reject(false)
+          }
+        })
+        .catch((err)=>{
+          console.log(err);
+          return Promise.reject(false)
+        })
+      }
+      else{
+         this.setState({
+          events : [],
+         events_loading: false,
+        })
+         return Promise.resolve({
+            success: true
+         })
+      }
+    })
+    .catch((err)=>{
+      this.setState({
+        events : [],
+        events_loading: false
+      })
+      return Promise.resolve(false)
+    })
+    }
+    else{
     return fetch("http://localhost:3001/api/event_page/fetch_events")
     .then((res)=>{
       return res.json()
@@ -92,6 +138,8 @@ export class EventsModel {
       })
       return Promise.resolve(false)
     })
+    }
+
   }
 
   fetch_event_categories = () => {
