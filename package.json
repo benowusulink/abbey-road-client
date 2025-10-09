@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "start": "parcel serve ./public/index.html -p 8080 --open ./",
+    "start": " rm -r .parcel-cache dist && parcel serve ./public/index.html ./public/admin.html -p 8080 --open ./",
     "build": "rm -r docs && parcel build ./public/index.html --dist-dir docs --public-url ./",
     "pretty": "npx prettier --config ./utilities/prettier/.prettierrc --ignore-path ./utilities/prettier/.prettierignore --write ./",
     "prepare": "husky install"
@@ -22,11 +22,13 @@
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^16.1.2",
-    "parcel": "^2.15.4",
     "prettier": "3.6.2",
     "process": "^0.11.10"
   },
   "lint-staged": {
     "*.{js,css,md}": "prettier --config ./utilities/prettier/.prettierrc --ignore-path ./utilities/prettier/.prettierignore --write ./"
+  },
+  "dependencies": {
+    "parcel": "^2.16.0"
   }
 }

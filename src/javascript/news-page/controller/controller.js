@@ -5,7 +5,6 @@ import {NewsModel} from '../model/model.js';
 export class NewsController {
 
 	constructor(){
-		console.log("news controller working")
 
 		this.model = new NewsModel();
 		this.view = new NewsView();
@@ -23,6 +22,7 @@ export class NewsController {
 		
 		this.model.fetch_news()
 		.then((res)=>{
+			console.log(res)
 			if(res.success){
 				this.view.news_main_section1_nav1_ul1_li_hover(
 					this.filter_news_categories

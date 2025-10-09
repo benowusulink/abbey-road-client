@@ -154,90 +154,106 @@ export class RIView {
 	}
 
 
-render_image_galleries = (images) => {
-  const array2 = Object.values(
-    images.reduce((acc, img) => {
-      if (!img.image_category) return acc;
+	render_image_galleries = (images) => {
+	  const array2 = Object.values(
+	    images.reduce((acc, img) => {
+	      if (!img.image_category) return acc;
 
-      if (!acc[img.image_category]) acc[img.image_category] = {
-        categoryName: img.image_category,
-        images: []
-      };
+	      if (!acc[img.image_category]) acc[img.image_category] = {
+	        categoryName: img.image_category,
+	        images: []
+	      };
 
-      acc[img.image_category].images.push(img);
-      return acc;
-    }, {})
-  );
+	      acc[img.image_category].images.push(img);
+	      return acc;
+	    }, {})
+	  );
 
-  const mainSection = document.getElementById("resident_involvement_main_section3");
+	  const mainSection = document.getElementById("resident_involvement_main_section3");
 
-  array2.forEach((category) => {
-    let currentIndex = 0;
+	  array2.forEach((category) => {
+	    let currentIndex = 0;
 
-    const article = document.createElement("article");
-    const div1 = document.createElement("div");
-    const h3 = document.createElement("h3");
-    const btnBack = document.createElement("div");
-    const btnForward = document.createElement("div");
+	    const article = document.createElement("article");
+	    const div1 = document.createElement("div");
+	    const h3 = document.createElement("h3");
+	    const btnBack = document.createElement("div");
+	    const btnForward = document.createElement("div");
+	    const imagesWrapper = document.createElement("div"); // wrapper for fade
 
-    article.classList.add("resident_involvement_main_articles");
-    h3.classList.add("resident_involvement_main_articles-h3");
-    div1.classList.add("resident_involvement_main_articles-div");
+	    article.classList.add("resident_involvement_main_articles");
+	    h3.classList.add("resident_involvement_main_articles-h3");
+	    div1.classList.add("resident_involvement_main_articles-div");
 
-    btnBack.classList.add("resident_involvement_main_section2-div-div-backwards");
-    btnBack.textContent = '<';
-    btnBack.setAttribute("id", 'resident_involvement_main_articles_div_div_backward')
-		
-	btnForward.setAttribute("id", 'resident_involvement_main_articles_div_div_forward')
-    btnForward.classList.add("resident_involvement_main_section2-div-div-forwards");
-    btnForward.textContent = '>';
+	    btnBack.classList.add("resident_involvement_main_section2-div-div-backwards");
+	    btnBack.textContent = '<';
+	    btnBack.setAttribute("id", 'resident_involvement_main_articles_div_div_backward');
+			
+	    btnForward.setAttribute("id", 'resident_involvement_main_articles_div_div_forward');
+	    btnForward.classList.add("resident_involvement_main_section2-div-div-forwards");
+	    btnForward.textContent = '>';
 
-    h3.textContent = category.categoryName;
+	    h3.textContent = category.categoryName;
 
-    mainSection.append(article);
-    article.append(h3, div1);
-    div1.append(btnBack, btnForward);
+	    // Add fade class to wrapper
+	    imagesWrapper.classList.add("fade-container");
 
-    const renderChunk = () => {
-      // Remove all previous images except the buttons
-      const oldImages = Array.from(div1.querySelectorAll('img'));
-      oldImages.forEach(img => div1.removeChild(img));
+	    mainSection.append(article);
+	    article.append(h3, div1);
+	    div1.append(btnBack, imagesWrapper, btnForward);
 
-      // Render the current chunk
-      const chunk = category.images.slice(currentIndex, currentIndex + 4);
-      chunk.forEach(imgData => {
-        const newImg = document.createElement("img");
-        newImg.classList.add("resident_involvement_main_articles-div-img");
-        newImg.setAttribute(
-          "src",
-          process.env.NODE_ENV === "production" ? imgData.image_prod_url : imgData.image_dev_url
-        );
-        div1.appendChild(newImg);
-      });
-    };
+	    const renderChunk = () => {
+	      // fade out
+	      imagesWrapper.classList.add("fade-out");
 
-    // Initial render
-    renderChunk();
+	      setTimeout(() => {
+	        // Clear old images
+	        imagesWrapper.innerHTML = "";
 
-    btnForward.addEventListener("click", () => {
-    	console.log("forward")
-      if (currentIndex + 4 < category.images.length) {
-        currentIndex += 4;
-        
-        renderChunk();
-      }
-    });
+	        // Render new chunk
+	        const chunk = category.images.slice(currentIndex, currentIndex + 4);
+	        chunk.forEach(imgData => {
+	          const newImg = document.createElement("img");
+	          newImg.classList.add("resident_involvement_main_articles-div-img");
+	          newImg.setAttribute(
+	            "src",
+	            process.env.NODE_ENV === "production" ? imgData.image_prod_url : imgData.image_dev_url
+	          );
+	          newImg.addEventListener("click", ()=>{
+	            if(process.env.NODE_ENV === 'production'){
+	              this.full_screen_images(imgData.image_prod_url);
+	            }
+	            else{
+	              this.full_screen_images(imgData.image_dev_url);
+	            }
+	          });
+	          imagesWrapper.appendChild(newImg);
+	        });
 
-    btnBack.addEventListener("click", () => {
-    	console.log("back")
-      if (currentIndex - 4 >= 0) {
-        currentIndex -= 4;
+	        // fade back in
+	        imagesWrapper.classList.remove("fade-out");
+	      }, 400); // match CSS duration
+	    };
 
-        renderChunk();
-      }
-    });
-  });
-};
+	    // Initial render
+	    renderChunk();
+
+	    btnForward.addEventListener("click", () => {
+	      if (currentIndex + 4 < category.images.length) {
+	        currentIndex += 4;
+	        renderChunk();
+	      }
+	    });
+
+	    btnBack.addEventListener("click", () => {
+	      if (currentIndex - 4 >= 0) {
+	        currentIndex -= 4;
+	        renderChunk();
+	      }
+	    });
+	  });
+	};
+
 
 }
 

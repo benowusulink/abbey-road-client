@@ -68,7 +68,7 @@ export class NewsModel {
     })
     .then((res)=>{
 
-      if(res.success && res.data.length > 0){
+      if(res.success && res.data){
 
         this.setState({
           news : res.data,
@@ -94,9 +94,20 @@ export class NewsModel {
           news : [],
           news_loading: false,
         })
-         return Promise.resolve({
-            success: true
-         })
+         return this.fetch_news_categories()
+        .then((res)=>{
+          console.log(res)
+          if(res.success){
+            return Promise.resolve(res)
+          }
+          else{
+           return Promise.reject(false)
+          }
+        })
+        .catch((err)=>{
+          console.log(err);
+          return Promise.reject(false)
+        })
       }
     })
     .catch((err)=>{
@@ -113,8 +124,8 @@ export class NewsModel {
       return res.json()
     })
     .then((res)=>{
-
-      if(res.success && res.data.length > 0){
+      console.log(res)
+      if(res.success && res.data){
 
         this.setState({
           news : res.data,
@@ -136,16 +147,29 @@ export class NewsModel {
         })
       }
       else{
+        console.log("139")
          this.setState({
           news : [],
           news_loading: false,
         })
-         return Promise.resolve({
-            success: true
-         })
+         return this.fetch_news_categories()
+        .then((res)=>{
+          console.log(res)
+          if(res.success){
+            return Promise.resolve(res)
+          }
+          else{
+           return Promise.reject(false)
+          }
+        })
+        .catch((err)=>{
+          console.log(err);
+          return Promise.reject(false)
+        })
       }
     })
     .catch((err)=>{
+      console.log(err)
       this.setState({
         news: [],
         news_loading: false
@@ -157,7 +181,7 @@ export class NewsModel {
   }
 
   fetch_news_categories = () => {
-
+ console.log("160")
     // if there events in array
     if(this.getState("news").length > 0){
 

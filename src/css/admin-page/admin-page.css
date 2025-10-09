@@ -1,0 +1,112 @@
+/* admin-page-main1 main*/
+#admin-page-main1{
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  height: 110vh;
+  width: 100%;
+  background-color: var(--third-color);
+}
+
+
+/* admin-page-main1-nav1 navbar */
+#admin-page-main1-nav1{
+	width: 100%;
+	background-color: rgba(0, 0, 0, 0.8);
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	height: 10%;
+	position: relative;
+}
+
+#admin-page-main1-nav1-h1{
+	color: var(--fourth-color);
+	padding: 0.5%;
+}
+
+#admin-page-main1-nav1-a1{
+	position: absolute;
+	right: 0;
+	text-decoration: none;
+	margin-right: 1.5%;
+	border: solid var(--fourth-color) 1px;
+	box-sizing: border-box;
+	padding-left: 3%;
+	padding-right: 3%;
+	color: var(--fourth-color);
+	height: 60%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#admin-page-main1-nav1-a1:hover{
+	background-color: var(--fourth-color);
+	color: black;
+}
+
+/* admin main h2*/
+#admin-page-main1-h2{
+	color: var(--fourth-color);
+	height: 8%;
+	width: 100%;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	margin-left: 1%;
+
+}
+
+/* admin main section 1  */
+#admin-page-main1-section1{
+	height: 82%;
+	width: 100%;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	flex-wrap: wrap;
+	overflow-y: scroll;
+	border-top: white 2px rgba(0, 0, 0, 0.7);
+}
+
+.admin-page-main1-section1-article{
+	border: solid var(--fourth-color) 2px;
+	background-color: rgba(0, 0, 0, 0.6);
+	height: 30%;
+	width: 25%;
+	margin: 2%;
+	border-radius: 15px;
+}
+.admin-page-main1-section1-article-a:hover{
+	transform: scale(1.05);
+	background-color: var(--fourth-color);
+	color: black;
+		border-radius: 15px;
+}
+
+.admin-page-main1-section1-article-a{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+	width: 100%;
+	text-decoration: none;
+	font-size: 140%;
+	text-decoration: none;
+	transition: 0.5s;
+	color: var(--fourth-color);
+}
+
+
+
+
+
+
+

@@ -13,7 +13,40 @@ export class IndexModel {
 				loading: false,
 				user_email_address: '',
 				user_email_submitted: null
-			} 
+			},
+			index_page_elements:{
+				loading: true,
+				a_tag_elements:[
+					// {
+					// production_src: "",
+					// development_src: ""
+					// title:''
+					// id:""
+					// }
+				],
+				estate_elements: {
+					estate_text: 
+						{
+						// id:'',
+						// text: ''
+						 },
+					estate_images: [
+						// {
+						// production_src: "",
+						// development_src: "",
+						// id:""
+						// }
+					]
+				},
+				service_images:[
+					// {
+					// production_src: '',
+					// development_src:'',
+					// id:'',
+					// title:''
+					// }
+				],
+			}
 		}
 
 		this.listeners = [];
@@ -42,14 +75,6 @@ export class IndexModel {
 		})
     }
 
-
-	index_model_get_user_email = () => {
-		return this.user_email
-	}
-
-	index_model_get_user_email_submitted = () => {
-		return this.user_email_submitted
-	}
 
 	submit_user_email = (email) => {
 
@@ -136,11 +161,6 @@ export class IndexModel {
 				})	
 		})
 		}
-
-
-		
-
-
 	}
 
 	fetch_latest_news_and_events = () => {
@@ -217,6 +237,7 @@ export class IndexModel {
 		}
 	}
 
+	// resident involvement section images 
 	get_images = () => {
 
 		if (process.env.NODE_ENV === "production") {
@@ -266,5 +287,121 @@ export class IndexModel {
 		})
 		}
 
+	}
+
+	fetch_index_page_elements = () => {
+
+		this.setState({
+			index_page_elements:{
+				loading: true,
+				a_tag_elements:[],
+				estate_elements: {
+					estate_text: '',
+					estate_images: []
+				},
+				service_images:[],
+			}
+		})
+
+		if(process.env.NODE_ENV === "production"){
+		fetch("https://abbey-road-api.onrender.com/api/index-page/fetch_page_elements")
+			.then((res)=>{
+				return res.json()
+			})
+			.then((res)=>{
+				if(res.success){
+
+					this.setState({
+						index_page_elements:{
+							loading: false,
+							a_tag_elements:res.a_tag_elements,
+							estate_elements: {
+								estate_text:res.estate_text,
+								estate_images: res.estate_images
+							},
+							service_images:res.service_images,
+						}
+					})
+				}
+				else{
+					this.setState({
+						index_page_elements:{
+							loading: false,
+							a_tag_elements:[],
+							estate_elements: {
+								estate_text: '',
+								estate_images: []
+							},
+							service_images:[],
+						}					
+					})
+				}
+			})
+			.catch((err)=>{
+				console.log(err)
+
+				this.setState({
+					index_page_elements:{
+						loading: false,
+						a_tag_elements:[],
+						estate_elements: {
+							estate_text: '',
+							estate_images: []
+						},
+						service_images:[],
+					}					
+				})			
+			})
+		}
+		else{
+			fetch("http://localhost:3001/api/index-page/fetch_page_elements")
+			.then((res)=>{
+				return res.json()
+			})
+			.then((res)=>{
+				if(res.success){
+
+					this.setState({
+						index_page_elements:{
+							loading: false,
+							a_tag_elements:res.a_tag_elements,
+							estate_elements: {
+								estate_text:res.estate_text,
+								estate_images: res.estate_images
+							},
+							service_images:res.service_images,
+						}
+					})
+				}
+				else{
+					this.setState({
+						index_page_elements:{
+							loading: false,
+							a_tag_elements:[],
+							estate_elements: {
+								estate_text: '',
+								estate_images: []
+							},
+							service_images:[],
+						}					
+					})
+				}
+			})
+			.catch((err)=>{
+				console.log(err)
+
+				this.setState({
+					index_page_elements:{
+						loading: false,
+						a_tag_elements:[],
+						estate_elements: {
+							estate_text: '',
+							estate_images: []
+						},
+						service_images:[],
+					}					
+				})			
+			})
+		}
 	}
 }

@@ -43,6 +43,11 @@ export class IndexView {
 		this.index_main_article_set_timeout = null
 		this.index_main_section1_set_timeout = null
 
+		// stopping multiple rerenders on state change for latest news and events
+		this.stop_latest_news_rerendering = false;
+		this.stop_latest_events_rerendering = false;
+
+
 		// init function for view functions that dont require state
 		this.init = () => {
 		  	this.index_main_article1_slideshow();
@@ -323,9 +328,11 @@ export class IndexView {
 			if(state.events_and_news_table.events_table.length > 0 ||
 				state.events_and_news_table.news_table.length > 0){
 
-				if(state.events_and_news_table.events_table.length > 0){
+				if(state.events_and_news_table.events_table.length > 0 &&
+					!this.stop_latest_events_rerendering){
 
 					state.events_and_news_table.events_table.forEach((event)=>{
+
 
 					const div1 = document.createElement("div");
 					const div2 = document.createElement("div");
@@ -367,8 +374,11 @@ export class IndexView {
 				a.classList.add("index-main-section1-div1-div2-a");
 				a.setAttribute("href", "./events.html")
 				a.textContent = `Click here for More Events`;
+
+				this.stop_latest_events_rerendering = true;
 			}
-			if(state.events_and_news_table.news_table.length > 0){
+			if(state.events_and_news_table.news_table.length > 0 &&
+				!this.stop_latest_news_rerendering){
 
 
 					state.events_and_news_table.news_table.forEach((news)=>{
@@ -413,10 +423,11 @@ export class IndexView {
 				a.classList.add("index-main-section1-div1-div2-a");
 				a.setAttribute("href", "./news.html")
 				a.textContent = `Click here for More News`;
-			}
 
+				this.stop_latest_news_rerendering = true;
+			}
 		}
-		else{
+	else{
 
 			this.index_main_section1_div1_div4.forEach((div)=>{
 				div.style.display = 'none';
@@ -425,7 +436,8 @@ export class IndexView {
 			if(state.events_and_news_table.events_table.length === 0 ||
 				state.events_and_news_table.news_table.length === 0) {
 
-				if(state.events_and_news_table.events_table.length === 0){
+				if(state.events_and_news_table.events_table.length === 0 &&
+					!this.stop_latest_events_rerendering){
 					const div = 
 					document.createElement("div");
 					const h4 = 
@@ -438,8 +450,11 @@ export class IndexView {
 					div.setAttribute("id", "no-events-display")
 					h4.classList.add("index-main-section1-div1-div3-h4")
 					h4.textContent = "Currently No Events to Display";
+
+					this.stop_latest_events_rerendering = true
 				}
-				if(state.events_and_news_table.news_table.length === 0) {
+				if(state.events_and_news_table.news_table.length === 0 &&
+					!this.stop_latest_news_rerendering ) {
 
 					const div = 
 					document.createElement("div");
@@ -450,14 +465,18 @@ export class IndexView {
 					div.append(h4)
 
 					div.classList.add("index-main-section1-div1-div3");
-					div.setAttribute("id", "no-events-display")
+					div.setAttribute("id", "no-news-display")
 					h4.classList.add("index-main-section1-div1-div3-h4")
 					h4.textContent = "Currently No News to Display";
+
+					this.stop_latest_news_rerendering = true;
 				}
 
 			}
+
 		}
-	}
+		
+		}
 
 	}
 
@@ -611,6 +630,7 @@ export class IndexView {
 		})
 	}
 
+	// function for resident in
 	render_images = (images) => {
 	  const img1 = document.getElementById("index-section2-div2-section1-div-img1");
 	  const img2 = document.getElementById("index-section2-div2-section1-div-img2");
@@ -666,6 +686,205 @@ export class IndexView {
 	  }
 	};
 
+	render_editable_page_elements = (state) => {
 
+		//caching html elements
+		const a_tag1 = document.getElementById("a_tag1");
+		const a_tag2 = document.getElementById("a_tag2");
 
+		const about_estate_text_main_div = 
+		document.getElementById("index-section3-article1-div1");
+
+		const about_estate_images_main_div = 
+		document.getElementById("index-section3-article1-div2");
+
+		const service_images_main_div1 = 
+		document.getElementById("index-section1-section1-div1");
+		const service_images_main_div2 = 
+		document.getElementById("index-section1-section1-div2");
+
+		// if elements content is loading
+		if(state.index_page_elements.loading){
+
+			console.log("loading")
+
+			// creating loading divs,setting attributes and appending to dom
+			const a_tag1_loading = 
+			document.createElement("div");
+			a_tag1_loading.classList.add("loading", "index-main-atag-loading");
+			a_tag1.replaceChildren();
+			a_tag1.appendChild(a_tag1_loading)
+
+			const a_tag2_loading = 
+			document.createElement("div");
+			a_tag2_loading.classList.add("loading", "index-main-atag-loading");
+			a_tag2.replaceChildren();
+			a_tag2.appendChild(a_tag2_loading);
+
+			const loadingDiv = document.getElementById("estates_text-loading");
+			if(!loadingDiv){
+				const about_estate_text_main_div_loading = 
+				document.createElement("div");
+				about_estate_text_main_div_loading.classList.add("loading");
+				about_estate_text_main_div_loading.setAttribute("id", "estates_text-loading");
+				about_estate_text_main_div.appendChild(about_estate_text_main_div_loading);
+
+			}
+
+			const about_estate_images_main_div_loading = 
+			document.createElement("div");
+			about_estate_images_main_div_loading.classList.add("loading");
+			about_estate_images_main_div.replaceChildren();
+			about_estate_images_main_div.appendChild(about_estate_images_main_div_loading);
+
+			const service_images_main_div_loading = 
+			document.createElement("div");
+			service_images_main_div_loading.classList.add("loading");
+			service_images_main_div1.replaceChildren();
+			service_images_main_div2.replaceChildren();
+			service_images_main_div1.appendChild(service_images_main_div_loading);
+			service_images_main_div2.appendChild(service_images_main_div_loading.cloneNode(true));
+
+		}
+		// if elements are loaded
+		else{
+
+			// set a_tag elements
+			state.index_page_elements.a_tag_elements.forEach((a_tag, index)=>{
+
+				if(a_tag.id === "a_tag1" ){
+
+					a_tag1.replaceChildren();
+
+					a_tag1.setAttribute("href", process.env.NODE_ENV === "production" ? a_tag.production_src : a_tag.development_src)
+
+					const p = document.createElement("p");
+
+					p.classList.add("index-main-article1-div2-a1-p");
+
+					p.textContent = a_tag.title
+
+					a_tag1.appendChild(p)
+
+					console.log(a_tag1)
+				}
+				else if(a_tag.id === "a_tag2"){
+					a_tag2.replaceChildren();
+
+					a_tag2.setAttribute("href", process.env.NODE_ENV === "production" ? a_tag.production_src : a_tag.development_src)
+
+					const p = document.createElement("p");
+
+					p.classList.add("index-main-article1-div2-a1-p");
+
+					p.textContent = a_tag.title
+
+					a_tag2.appendChild(p)
+				}
+				return
+			})
+
+			// set about_estate_text text = 
+			const estate_text_p =
+			document.createElement("p");
+			estate_text_p.setAttribute("id", state.index_page_elements.estate_elements.estate_text.id)
+			estate_text_p.textContent = state.index_page_elements.estate_elements.estate_text;
+			const loadingDiv = document.getElementById("estates_text-loading");
+			console.log(loadingDiv)
+			about_estate_text_main_div.removeChild(loadingDiv);
+			about_estate_text_main_div.appendChild(estate_text_p);
+
+			// set about_estate_images 
+			about_estate_images_main_div.replaceChildren();
+			state.index_page_elements.estate_elements.estate_images.forEach((img)=>{
+
+				if(img.id === "index-section3-article1-div1-img1"){
+
+					const newImg = document.createElement("img");
+					newImg.setAttribute("id", img.id);
+					newImg.setAttribute("src", process.env.NODE_ENV === "production"? img.production_src : img.development_src)
+					about_estate_images_main_div.appendChild(newImg)
+				}
+
+				else if (img.id === "index-section3-article1-div1-img2"){
+					const newImg = document.createElement("img");
+					newImg.setAttribute("id", img.id);
+					newImg.setAttribute("src", process.env.NODE_ENV === "production"? img.production_src : img.development_src)
+					about_estate_images_main_div.appendChild(newImg)
+				}
+				return
+			})
+
+			// set service_images
+			service_images_main_div1.replaceChildren();
+			service_images_main_div2.replaceChildren();
+			state.index_page_elements.service_images.forEach((newImg)=>{
+
+				const set_service_images_main_div1 = (newImg) =>{
+					const a = document.createElement("a");
+					const img = document.createElement("img");
+					const p = document.createElement("p");
+
+					a.classList.add("index-section1-section1-div-a");
+					a.setAttribute("href", "./services.html");
+					img.classList.add("index-section1-section1-div-a-img");
+					img.setAttribute("src", process.env.NODE_ENV === "production" ? newImg.production_src : newImg.development_src)
+					img.setAttribute("id", newImg.id)
+					p.classList.add("index-section1-section1-div-a-p");
+
+					p.textContent = newImg.title
+
+					a.append(img,p)
+					service_images_main_div1.appendChild(a)
+				}
+
+				const set_service_images_main_div2 = (newImg) =>{
+					const a = document.createElement("a");
+					const img = document.createElement("img");
+					const p = document.createElement("p");
+
+					a.classList.add("index-section1-section1-div-a");
+					a.setAttribute("href", "./services.html");
+					img.classList.add("index-section1-section1-div-a-img");
+					img.setAttribute("src", process.env.NODE_ENV === "production" ? newImg.production_src : newImg.development_src)
+					img.setAttribute("id", newImg.id)
+					p.classList.add("index-section1-section1-div-a-p");
+
+					p.textContent = newImg.title
+
+					a.append(img,p)
+					service_images_main_div2.appendChild(a)
+				}
+
+				switch(newImg.id){
+					case "index-section1-section1-div-a-img-r&m":
+						set_service_images_main_div1(newImg);
+						break;
+					case "index-section1-section1-div-a-img-movp":
+						set_service_images_main_div1(newImg);
+						break;
+					case "index-section1-section1-div-a-img-caec":
+						set_service_images_main_div1(newImg);
+						break;
+					case "index-section1-section1-div-a-img-taem":
+						set_service_images_main_div1(newImg);
+						break;
+					case "index-section1-section1-div-a-img-lettings":
+						set_service_images_main_div2(newImg);
+						break;
+					case "index-section1-section1-div-a-img-ha":
+						set_service_images_main_div2(newImg);
+						break;
+					case "index-section1-section1-div-a-img-governance":
+						set_service_images_main_div2(newImg);
+						break;
+					case "index-section1-section1-div-a-img-rs":
+						set_service_images_main_div2(newImg);
+						break;
+				}
+			})
+
+		}
+
+	}
 }

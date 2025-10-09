@@ -195,7 +195,7 @@
 	width: 99%;
 	object-fit: contain;
   object-position: center;
-  border: var(--fourth-color) solid 1px;
+
 }
 
 #resident_involvement_main_section2-div-div3-forwards{
@@ -313,6 +313,27 @@
 	background-color: var(--third-color);
 	color: var(--fourth-color);
 }
+
+
+
+
+/*  fade effect for articles */
+.fade-container {
+  transition: opacity 0.4s ease;
+  opacity: 1;
+
+  height: 100%;
+  width: 100%;
+  display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+}
+
+.fade-container.fade-out {
+  opacity: 0;
+}
+
 
 
 

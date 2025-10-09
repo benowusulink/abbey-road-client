@@ -67,10 +67,24 @@
   align-items: flex-start;
   padding-left: 1%;
   justify-content: space-around;
-
   border-bottom: solid var(--third-color) 2px;
   color: var(--third-color);
 }
+
+#contact-main-section1-section1-article-address{
+height: 30%;
+}
+
+/* #contact-main-section1-section1-article-address h2{
+  border: solid green 2px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#contact-main-section1-section1-article-address p{
+  border: solid green 2px;
+  margin-top: 0;
+} */
 
 .contact-main-section1-section1-article-h2 {
   height: 30%;

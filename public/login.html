@@ -12,7 +12,8 @@
 
     <meta name="author" content="https://abbeyroad.org.uk/" />
 
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+    connect-src https://abbey-road-api.onrender.com/ http://localhost:3001/;" />
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
@@ -308,7 +309,7 @@
            <fieldset form="formID">
               <legend>Please Enter Admin password below: </legend>
                 <label for="login-password" autofocus>Password:</label>
-                  <input type="password" name="login-password" id="login-password" disabled>
+                  <input type="password" name="login-password" id="login-password">
                   <input 
                   id="login-password-submit"
                   type="submit" 
@@ -320,11 +321,16 @@
                   name="login-password-reset">
           </fieldset>
         </form>
-        <p
-        id="login-main-p1">
-          MESSAGE: Admin Login temporarily unavailable due to Admin email set up.
-          <br><br> Full website including admin login will be completed: 21/09/2025. 
-        </p>
+        <div id="login-main-form-div1">
+            <div 
+            id="login-page-loading"
+            class = "loading">
+            </div>
+            <p
+            id="login-main-p1">
+              Password Incorrect
+            </p>
+        </div>
     </main>
 
 

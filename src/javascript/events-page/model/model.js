@@ -55,7 +55,7 @@ export class EventsModel {
       return res.json()
     })
     .then((res)=>{
-      if(res.success && res.data.length > 0){
+      if(res.success && res.data){
 
         this.setState({
           events : res.data,
@@ -81,9 +81,20 @@ export class EventsModel {
           events : [],
          events_loading: false,
         })
-         return Promise.resolve({
-            success: true
-         })
+
+        return this.fetch_event_categories()
+        .then((res)=>{
+          if(res.success){
+            return Promise.resolve(res)
+          }
+          else{
+           return Promise.reject(false)
+          }
+        })
+        .catch((err)=>{
+          console.log(err);
+          return Promise.reject(false)
+        })
       }
     })
     .catch((err)=>{
@@ -100,7 +111,7 @@ export class EventsModel {
       return res.json()
     })
     .then((res)=>{
-      if(res.success && res.data.length > 0){
+      if(res.success && res.data){
 
         this.setState({
           events : res.data,
@@ -126,9 +137,20 @@ export class EventsModel {
           events : [],
          events_loading: false,
         })
-         return Promise.resolve({
-            success: true
-         })
+        return this.fetch_event_categories()
+        .then((res)=>{
+          if(res.success){
+            return Promise.resolve(res)
+          }
+          else{
+           return Promise.reject(false)
+          }
+        })
+        .catch((err)=>{
+          console.log(err);
+          return Promise.reject(false)
+        })
+
       }
     })
     .catch((err)=>{
